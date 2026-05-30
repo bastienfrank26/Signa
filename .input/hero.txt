@@ -1,0 +1,25 @@
+Intègre cette image comme nouveau visuel hero du site Signa.
+
+Objectif :
+Remplacer l’ancienne maquette visuelle du hero par cette image premium de transformation web / branding.
+
+Instructions :
+- Placer l’image dans le dossier public ou assets du projet.
+- Utiliser l’image dans le composant Hero.
+- Ne pas modifier le texte du hero.
+- Ne pas modifier le CTA principal.
+- Ne pas modifier le design global du site.
+- Garder le layout 2 colonnes actuel : texte à gauche, image à droite.
+- L’image doit rester bien cadrée sur desktop.
+- Sur mobile, l’image doit passer sous le texte ou être masquée si nécessaire.
+- Ajouter un léger effet floating à l’image.
+- Ajouter un léger fade-in / slide-in à l’apparition.
+- Ajouter un masque ou dégradé subtil si nécessaire pour que l’image se fonde naturellement dans le fond bleu nuit.
+- Ne pas déformer l’image.
+- Utiliser object-fit: cover ou contain selon le meilleur rendu.
+- Vérifier que le hero reste responsive.
+- Vérifier que npm run build fonctionne.
+
+Image :
+Utilise le fichier :
+a_wide_ultra_detailed_3d_digital_concept_illustra.png

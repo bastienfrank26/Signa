@@ -1,0 +1,28 @@
+Dernier ajustement du hero Signa.
+
+Le fondu de l’image est maintenant bon, mais l’image est légèrement trop sombre et manque un peu de présence.
+
+À faire :
+
+1. Rendre l’image 10 à 15 % plus visible
+- réduire légèrement l’intensité du masque
+- garder le fondu sur les bords
+- ne pas faire réapparaître le rectangle de l’image
+
+2. Agrandir l’image de 5 à 8 % sur desktop
+- conserver le bon cadrage actuel
+- ne pas empiéter sur le texte
+- garder le panneau central et le téléphone visibles
+
+3. Garder le style actuel
+- ne pas modifier le texte
+- ne pas modifier les CTA
+- ne pas modifier le header
+- ne pas modifier les sections suivantes
+
+4. Vérifier le responsive
+- desktop
+- laptop
+- mobile
+
+Vérifier que npm run build fonctionne.

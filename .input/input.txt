@@ -1,0 +1,67 @@
+Configure l’upload de fichiers Supabase Storage dans le formulaire Signa.
+
+Contexte :
+Les leads sont déjà envoyés avec succès dans la table public.leads.
+Maintenant, il faut permettre au client de joindre plusieurs fichiers au formulaire.
+
+Bucket Supabase Storage :
+lead-files
+
+Objectif :
+À la soumission du formulaire :
+1. insérer le lead dans public.leads sans fichiers ou avec files = []
+2. récupérer le lead.id créé
+3. uploader chaque fichier dans Supabase Storage
+4. mettre à jour public.leads.files avec la liste des fichiers uploadés
+
+Important :
+Ne pas utiliser service_role côté frontend.
+Utiliser seulement :
+VITE_SUPABASE_URL
+VITE_SUPABASE_ANON_KEY
+
+Formats acceptés :
+- PNG
+- JPG
+- JPEG
+- WEBP
+- PDF
+- SVG
+
+Limites :
+- maximum 10 fichiers
+- maximum 10 Mo par fichier
+
+Chemin de stockage :
+leads/{leadId}/{timestamp}-{safeFileName}
+
+Pour chaque fichier uploadé, sauvegarder dans leads.files :
+{
+  name: file.name,
+  type: file.type,
+  size: file.size,
+  path: storagePath,
+  url: publicUrl
+}
+
+Si le bucket n’est pas public :
+sauvegarder seulement path au lieu de url.
+
+Validation :
+- Si plus de 10 fichiers : afficher une erreur
+- Si fichier > 10 Mo : afficher une erreur
+- Si format non accepté : afficher une erreur
+
+UX :
+- afficher les fichiers sélectionnés
+- permettre de retirer un fichier avant l’envoi
+- afficher loading state pendant l’envoi
+- afficher une erreur claire si upload échoue
+- afficher succès :
+“Votre demande a été envoyée avec succès. Signa analysera votre présence en ligne et vous contactera rapidement.”
+
+Important :
+Si un fichier échoue, afficher l’erreur et ne pas afficher le succès.
+Ne pas modifier le design global.
+Ne pas casser l’envoi par courriel existant.
+Garder npm run build fonctionnel.

@@ -1,0 +1,68 @@
+Configure Supabase pour envoyer les leads du formulaire Signa dans une table simple public.leads.
+
+Important :
+Ne pas créer automatiquement de profiles.
+Ne pas créer automatiquement de users dans auth.users.
+Ne pas créer automatiquement de projects pour l’instant.
+Ne pas utiliser la service_role key côté frontend.
+
+Objectif :
+Quand le formulaire d’évaluation gratuite est soumis, insérer les données dans public.leads.
+
+Créer/adapter :
+src/lib/supabase.ts
+
+Utiliser :
+VITE_SUPABASE_URL
+VITE_SUPABASE_ANON_KEY
+
+Table cible :
+public.leads
+
+Champs :
+- first_name
+- last_name
+- email
+- phone
+- company_name
+- sector
+- city
+- website_url
+- has_website
+- social_links
+- has_logo
+- project_type
+- selected_package
+- needs
+- problems
+- message
+- inspiration_links
+- files
+- status
+
+À la soumission :
+1. valider les champs obligatoires
+2. insérer dans public.leads
+3. afficher succès :
+“Votre demande a été envoyée avec succès. Signa analysera votre présence en ligne et vous contactera rapidement.”
+
+Pour l’instant :
+- ne pas uploader les fichiers
+- sauvegarder seulement la liste des fichiers dans files en JSON :
+[
+  {
+    "name": "...",
+    "size": 12345,
+    "type": "image/png"
+  }
+]
+
+Garder l’envoi par courriel si déjà fonctionnel.
+Mais l’échec du courriel ne doit pas empêcher l’insertion Supabase.
+
+Gestion erreurs :
+- afficher un message clair si Supabase échoue
+- console.error avec le détail technique
+
+Ne pas modifier le design du formulaire.
+Vérifier que npm run build fonctionne.

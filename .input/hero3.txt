@@ -1,0 +1,41 @@
+Améliore encore l’intégration de l’image hero.
+
+Problème actuel :
+L’image est bonne, mais elle apparaît encore comme un rectangle placé dans le hero. Les bords sont trop visibles.
+
+Objectif :
+Faire disparaître l’effet de cadre rectangulaire pour que l’image se fonde naturellement dans le fond bleu nuit/orange du hero.
+
+À faire :
+
+1. Masque visuel
+- Ajouter un masque CSS sur l’image ou son wrapper.
+- Utiliser un gradient ou radial mask pour estomper les bords.
+- Les bords gauche, droit, haut et bas doivent disparaître doucement dans le fond.
+- Éviter toute bordure nette.
+
+2. Taille
+- Agrandir l’image d’environ 10 à 15 % sur desktop.
+- Elle peut dépasser légèrement de son conteneur.
+- Le panneau central doit être plus dominant.
+
+3. Position
+- Remonter légèrement l’image.
+- La déplacer légèrement vers la droite.
+- Le centre visuel de l’image doit s’aligner approximativement avec le centre du titre hero.
+
+4. Fond
+- Ne pas mettre de background noir derrière l’image.
+- Ne pas utiliser de border-radius visible si ça crée un rectangle.
+- Ne pas ajouter d’ombre rectangulaire.
+
+5. Responsive
+- Sur mobile, garder un rendu propre.
+- Si l’image nuit au CTA mobile, la réduire ou la masquer.
+
+Important :
+Ne pas changer le texte du hero.
+Ne pas changer les CTA.
+Ne pas modifier les autres sections.
+Garder le style premium.
+Vérifier npm run build.

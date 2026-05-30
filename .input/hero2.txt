@@ -1,0 +1,43 @@
+Améliore l’intégration de l’image hero Signa.
+
+L’image actuelle est bonne, mais elle paraît trop petite et trop encadrée dans un rectangle.
+
+Objectif :
+Faire en sorte que le visuel hero paraisse intégré naturellement dans le fond sombre, comme un élément premium du design, et non comme une image collée.
+
+À faire dans le composant Hero :
+
+1. Agrandir l’image
+- Sur desktop, augmenter la taille visuelle de l’image.
+- Elle peut dépasser légèrement de son conteneur vers la droite.
+- Utiliser une largeur autour de 115% à 125% selon le rendu.
+- Le panneau central de l’image doit être plus visible.
+
+2. Retirer l’effet cadre
+- Ne pas afficher de bordure visible.
+- Ne pas afficher d’ombre rectangulaire trop forte.
+- Ajouter un masque/dégradé subtil sur les bords de l’image pour la fondre dans le fond bleu nuit.
+- Les bords de l’image ne doivent pas avoir l’air coupés brutalement.
+
+3. Cadrage
+- Utiliser object-fit: cover ou contain selon le meilleur rendu.
+- Sur desktop, positionner l’image légèrement vers la droite.
+- Garder le centre du visuel visible.
+- Ne pas couper les éléments importants.
+
+4. Animation
+- Ajouter un léger effet floating lent.
+- Ajouter un fade-in / slide-in subtil au chargement.
+- Garder l’animation premium, lente et discrète.
+
+5. Responsive
+- Sur mobile, afficher l’image sous le texte ou la masquer si elle prend trop de place.
+- Ne pas casser le CTA.
+- Le hero doit rester prioritaire sur mobile.
+
+Important :
+- Ne pas modifier le texte du hero.
+- Ne pas modifier les CTA.
+- Ne pas changer les couleurs globales.
+- Ne pas modifier les autres sections.
+- Vérifier npm run build.

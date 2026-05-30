@@ -1,0 +1,40 @@
+Corrige l’erreur :
+crypto.randomUUID is not a function
+
+Remplace l’utilisation directe de crypto.randomUUID() par une fonction utilitaire compatible.
+
+Créer une fonction :
+
+function generateUUID() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+      (
+        Number(c) ^
+        (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))
+      ).toString(16)
+    );
+  }
+
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+}
+
+Puis remplacer :
+
+const leadId = crypto.randomUUID();
+
+par :
+
+const leadId = generateUUID();
+
+Important :
+- Ne pas utiliser de package externe pour l’instant.
+- Ne pas réactiver .select("id").single() après l’insertion Supabase.
+- Conserver la logique actuelle :
+  1. générer leadId
+  2. insérer le lead avec id: leadId
+  3. uploader les fichiers dans lead-files
+  4. update leads.files

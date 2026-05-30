@@ -1,0 +1,33 @@
+Corrige l'intégration Supabase du formulaire Signa.
+
+Problème actuel :
+L'insertion du lead échoue avec :
+new row violates row-level security policy for table "leads"
+
+Le code utilise actuellement probablement :
+.insert(...).select("id").single()
+
+Je veux éviter d’ouvrir la lecture publique des leads.
+
+Modification à faire :
+1. Générer l’id du lead côté frontend avec crypto.randomUUID()
+2. Insérer le lead dans public.leads avec cet id
+3. Ne pas utiliser .select("id") après l’insertion
+4. Utiliser le leadId généré pour uploader les fichiers dans Supabase Storage
+5. Mettre à jour public.leads.files après l’upload
+
+Ordre exact :
+- const leadId = crypto.randomUUID()
+- insert dans public.leads avec id: leadId
+- upload fichiers dans lead-files avec le chemin :
+  leads/{leadId}/{timestamp}-{safeFileName}
+- construire uploadedFiles
+- update public.leads.files avec uploadedFiles
+- afficher le succès
+
+Important :
+Ne pas utiliser service_role côté frontend.
+Ne pas ajouter de SELECT public sur leads.
+Ne pas changer le design du formulaire.
+Garder l’envoi email si déjà présent.
+Vérifier npm run build.

@@ -1,0 +1,7 @@
+react-dom_client.js?v=6e6ba986:14337 Download the React DevTools for a better development experience: https://react.dev/link/react-devtools
+@supabase_supabase-js.js?v=6e6ba986:20980 Uncaught Error: supabaseUrl is required.
+    at validateSupabaseUrl (@supabase_supabase-js.js?v=6e6ba986:20980:25)
+    at new SupabaseClient (@supabase_supabase-js.js?v=6e6ba986:21214:19)
+    at createClient (@supabase_supabase-js.js?v=6e6ba986:21438:9)
+    at supabase.ts:6:25
+client:993 [vite] server connection lost. Polling for restart...
